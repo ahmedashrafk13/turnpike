@@ -1,0 +1,46 @@
+# Helm values for the cluster in deploy/terraform. Replace the names in capitals.
+# Needs the External Secrets Operator and the AWS Load Balancer Controller: see docs/aws.md.
+image:
+  repository: ACCOUNT.dkr.ecr.REGION.amazonaws.com/turnpike
+
+config:
+  providers:
+    openai:
+      base_url: https://api.openai.com/v1
+      api_key_env: OPENAI_API_KEY
+  models:
+    fast:
+      targets:
+        - provider: openai
+          model: gpt-4.1-mini
+          price: { input: 0.40, cached_input: 0.10, output: 1.60 }
+
+secrets:
+  external:
+    enabled: true
+    storeName: aws
+    data:
+      TURNPIKE_REDIS_URL: turnpike/TURNPIKE_REDIS_URL
+      OPENAI_API_KEY: turnpike/OPENAI_API_KEY
+
+# The load balancer takes several seconds to stop sending requests to a pod that is leaving.
+lameDuckSeconds: 20
+
+ingress:
+  enabled: true
+  className: alb
+  host: llm.example.com
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internal
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /readyz
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS": 443}]'
+    # Must cover stream_max_s, or the load balancer cuts long streams while a pod drains.
+    alb.ingress.kubernetes.io/target-group-attributes: deregistration_delay.timeout_seconds=390
+    # Counts silence between chunks, so it only has to be longer than a provider's idle timeout.
+    alb.ingress.kubernetes.io/load-balancer-attributes: idle_timeout.timeout_seconds=60
+
+networkPolicy:
+  # The load balancer calls pods from its own addresses inside the VPC.
+  allowFrom: [{ ipBlock: { cidr: 10.40.0.0/16 } }]
+  redis: { to: [{ ipBlock: { cidr: 10.40.0.0/16 } }] }

@@ -1,0 +1,81 @@
+image:
+  repository: turnpike
+  tag: ""  # defaults to the chart's appVersion
+  pullPolicy: IfNotPresent
+
+# Rendered to /etc/turnpike/config.yaml. The keys are documented in turnpike/config.py.
+config:
+  route_timeout_s: 60
+  stream_max_s: 300
+  providers: {}
+  models: {}
+
+secrets:
+  # A Secret with TURNPIKE_REDIS_URL and the provider keys that config names in api_key_env.
+  existingSecret: ""
+  # Or let the External Secrets Operator build that Secret.
+  external:
+    enabled: false
+    storeName: ""
+    storeKind: ClusterSecretStore
+    refreshInterval: 1h
+    # Environment variable name to remote secret name.
+    data: {}
+
+# Seconds a stopping pod keeps accepting requests, while load balancers learn that it is leaving.
+# 5 is enough for kube-proxy. A cloud load balancer needs more: see deploy/aws/values.yaml.
+lameDuckSeconds: 5
+
+replicaCount: 3  # used only when autoscaling is off
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 12
+  targetCPUUtilizationPercentage: 60
+
+podDisruptionBudget:
+  maxUnavailable: 1
+
+# One process uses one core for Python and a little more for Redis and TLS I/O.
+resources:
+  requests: { cpu: 250m, memory: 192Mi }
+  limits: { cpu: 1500m, memory: 512Mi }
+
+service:
+  type: ClusterIP
+  port: 80
+  annotations: {}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: ""
+  tlsSecretName: ""
+
+networkPolicy:
+  enabled: true
+  # Who may call the gateway. Empty means every pod in the namespace.
+  allowFrom: []
+  redis:
+    port: 6379
+    to: []  # NetworkPolicyPeer list; empty blocks nothing on this port
+  # Providers on the public internet. Private ranges and the metadata address stay blocked.
+  allowPublicHttps: true
+  extraEgress: []
+
+tracing:
+  otlpEndpoint: ""
+
+serviceMonitor:
+  enabled: false
+  interval: 15s
+  labels: {}
+
+serviceAccount:
+  annotations: {}
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []

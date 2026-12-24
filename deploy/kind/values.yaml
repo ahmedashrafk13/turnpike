@@ -1,0 +1,26 @@
+image: { tag: ci, pullPolicy: Never }
+config:
+  route_timeout_s: 10
+  # Short, so that the lease of a killed pod runs out while the test is watching.
+  stream_max_s: 30
+  lease_margin_s: 5
+  providers:
+    a: { base_url: "http://provider-a:9001/v1" }
+    b: { base_url: "http://provider-b:9001/v1" }
+  models:
+    m:
+      max_output_tokens: 128
+      targets:
+        - { provider: a, model: fake-a, price: { input: 0.4, output: 1.6 } }
+        - { provider: b, model: fake-b, price: { input: 0.4, output: 1.6 } }
+secrets: { existingSecret: turnpike-env }
+autoscaling: { minReplicas: 3, maxReplicas: 3 }
+resources:
+  requests: { cpu: 100m, memory: 128Mi }
+  limits: { cpu: 1500m, memory: 512Mi }
+networkPolicy:
+  allowPublicHttps: false
+  redis: { to: [{ podSelector: { matchLabels: { app: valkey } } }] }
+  extraEgress:
+    - to: [{ podSelector: { matchLabels: { app: provider } } }]
+      ports: [{ port: 9001, protocol: TCP }]

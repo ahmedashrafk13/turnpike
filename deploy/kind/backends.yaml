@@ -1,0 +1,76 @@
+# Stand-ins for the managed parts of a real deployment: one Valkey and two fake providers.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: valkey, labels: { app: valkey } }
+spec:
+  selector: { matchLabels: { app: valkey } }
+  template:
+    metadata: { labels: { app: valkey } }
+    spec:
+      containers:
+        - name: valkey
+          image: valkey/valkey:8-alpine
+          args: [--save, "", --appendonly, "no"]
+          ports: [{ containerPort: 6379 }]
+          readinessProbe: { exec: { command: [valkey-cli, ping] }, periodSeconds: 1 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: valkey }
+spec:
+  selector: { app: valkey }
+  ports: [{ port: 6379 }]
+---
+# Only the gateway may talk to Valkey.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: valkey }
+spec:
+  podSelector: { matchLabels: { app: valkey } }
+  ingress:
+    - from: [{ podSelector: { matchLabels: { app.kubernetes.io/name: turnpike } } }]
+      ports: [{ port: 6379 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: provider-a, labels: { app: provider, provider: a } }
+spec:
+  selector: { matchLabels: { app: provider, provider: a } }
+  template:
+    metadata: { labels: { app: provider, provider: a } }
+    spec:
+      containers:
+        - name: provider
+          image: turnpike:ci
+          args: [fake-provider, --host=0.0.0.0, --first-chunk-ms=100, --chunk-ms=100, --chunks=60]
+          ports: [{ containerPort: 9001 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 9001 }, periodSeconds: 1 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: provider-a }
+spec:
+  selector: { app: provider, provider: a }
+  ports: [{ port: 9001 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: provider-b, labels: { app: provider, provider: b } }
+spec:
+  selector: { matchLabels: { app: provider, provider: b } }
+  template:
+    metadata: { labels: { app: provider, provider: b } }
+    spec:
+      containers:
+        - name: provider
+          image: turnpike:ci
+          args: [fake-provider, --host=0.0.0.0, --first-chunk-ms=100, --chunk-ms=100, --chunks=60]
+          ports: [{ containerPort: 9001 }]
+          readinessProbe: { httpGet: { path: /healthz, port: 9001 }, periodSeconds: 1 }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: provider-b }
+spec:
+  selector: { app: provider, provider: b }
+  ports: [{ port: 9001 }]

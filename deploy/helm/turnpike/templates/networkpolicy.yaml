@@ -1,0 +1,31 @@
+{{- if .Values.networkPolicy.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "turnpike.name" . }}
+  labels: {{- include "turnpike.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels: {{- include "turnpike.selector" . | nindent 6 }}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from: {{- .Values.networkPolicy.allowFrom | default (list (dict "podSelector" dict)) | toYaml | nindent 8 }}
+      ports: [{ port: http, protocol: TCP }]
+  egress:
+    - to: [{ namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: kube-system } } }]
+      ports: [{ port: 53, protocol: UDP }, { port: 53, protocol: TCP }]
+    - ports: [{ port: {{ .Values.networkPolicy.redis.port }}, protocol: TCP }]
+      {{- with .Values.networkPolicy.redis.to }}
+      to: {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- if .Values.networkPolicy.allowPublicHttps }}
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, 169.254.0.0/16]
+      ports: [{ port: 443, protocol: TCP }]
+    {{- end }}
+    {{- with .Values.networkPolicy.extraEgress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+{{- end }}

@@ -1,0 +1,26 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "turnpike.name" . }}
+  labels: {{- include "turnpike.labels" . | nindent 4 }}
+  {{- with .Values.ingress.annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with .Values.ingress.className }}
+  ingressClassName: {{ . }}
+  {{- end }}
+  {{- with .Values.ingress.tlsSecretName }}
+  tls: [{ hosts: [{{ $.Values.ingress.host | quote }}], secretName: {{ . }} }]
+  {{- end }}
+  rules:
+    - {{ with .Values.ingress.host }}host: {{ . | quote }}
+      {{ end }}http:
+        paths:
+          # Only the API is public. /metrics names teams, so it stays inside the cluster.
+          - path: /v1
+            pathType: Prefix
+            backend:
+              service: { name: {{ include "turnpike.name" . }}, port: { name: http } }
+{{- end }}
