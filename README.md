@@ -8,7 +8,7 @@ When several teams share access to language models, someone has to answer three 
 
 | Question | Result | Source |
 |---|---|---|
-| 500 callers at once, money for 100 calls. How much is spent? | At most 96% of the budget in 5 of 5 trials. Checking the budget before each call and adding the cost after: 500% | [budget_race](results/budget_race.json) |
+| 500 callers at once, money for 100 calls. How much is spent? | Never more than the budget, in 5 of 5 trials: 96% of it when callers obey `Retry-After`, 23 to 41% when they give up at the first refusal. Checking the budget before each call and adding the cost after: 500% | [budget_race](results/budget_race.json) |
 | Rolling restart under 30 streaming clients. How many streams are lost? | 0 of 366. 31 were finished by pods already told to stop | [kind](results/kind.json) |
 | A gateway process is killed. What is lost? | The 10 streams open on that pod, and 7 new connections in the next 0.2 s. None on other pods. Ready again after 4 s | [kind](results/kind.json) |
 | The first provider hangs for 20 s. What do clients see? | Without fallback 0 of 402 succeed. With fallback all do, at a median of 2.2 s. With the breaker too, 0.22 s, the same as normal | [outage](results/outage.json) |
