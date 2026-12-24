@@ -1,0 +1,897 @@
+{
+  "environment": {
+    "when": "2026-12-24T02:26:15+00:00",
+    "python": "3.13.18",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cores": 2,
+    "runner": "GitHub Actions",
+    "run_url": "https://github.com/ahmedashrafk13/turnpike/actions/runs/51490995703"
+  },
+  "seed": 13,
+  "rule": "lowest threshold whose 95% upper bound on wrong hits is 0.01",
+  "runs": [
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dataset": "Quora question pairs",
+      "file_sha256": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71",
+      "pairs": 10000,
+      "same_meaning_share": 0.3703,
+      "chosen_threshold": null,
+      "chosen_on_held_out_half": null,
+      "held_out_curve": [
+        {
+          "threshold": 0.7,
+          "hit_rate": 0.5722,
+          "useful_hit_rate": 0.9264,
+          "wrong_hits": 1187,
+          "hits": 2861,
+          "wrong_share_of_hits": 0.4149,
+          "wrong_share_ci": [
+            0.39696,
+            0.43305
+          ],
+          "different_meaning_served_anyway": 0.3718
+        },
+        {
+          "threshold": 0.71,
+          "hit_rate": 0.5588,
+          "useful_hit_rate": 0.9181,
+          "wrong_hits": 1135,
+          "hits": 2794,
+          "wrong_share_of_hits": 0.4062,
+          "wrong_share_ci": [
+            0.38816,
+            0.42456
+          ],
+          "different_meaning_served_anyway": 0.3555
+        },
+        {
+          "threshold": 0.72,
+          "hit_rate": 0.5456,
+          "useful_hit_rate": 0.9037,
+          "wrong_hits": 1095,
+          "hits": 2728,
+          "wrong_share_of_hits": 0.4014,
+          "wrong_share_ci": [
+            0.38315,
+            0.41991
+          ],
+          "different_meaning_served_anyway": 0.3429
+        },
+        {
+          "threshold": 0.73,
+          "hit_rate": 0.5304,
+          "useful_hit_rate": 0.8899,
+          "wrong_hits": 1044,
+          "hits": 2652,
+          "wrong_share_of_hits": 0.3937,
+          "wrong_share_ci": [
+            0.37524,
+            0.4124
+          ],
+          "different_meaning_served_anyway": 0.327
+        },
+        {
+          "threshold": 0.74,
+          "hit_rate": 0.516,
+          "useful_hit_rate": 0.8766,
+          "wrong_hits": 996,
+          "hits": 2580,
+          "wrong_share_of_hits": 0.386,
+          "wrong_share_ci": [
+            0.36744,
+            0.40499
+          ],
+          "different_meaning_served_anyway": 0.3119
+        },
+        {
+          "threshold": 0.75,
+          "hit_rate": 0.5024,
+          "useful_hit_rate": 0.865,
+          "wrong_hits": 949,
+          "hits": 2512,
+          "wrong_share_of_hits": 0.3778,
+          "wrong_share_ci": [
+            0.35903,
+            0.39692
+          ],
+          "different_meaning_served_anyway": 0.2972
+        },
+        {
+          "threshold": 0.76,
+          "hit_rate": 0.4874,
+          "useful_hit_rate": 0.8478,
+          "wrong_hits": 905,
+          "hits": 2437,
+          "wrong_share_of_hits": 0.3714,
+          "wrong_share_ci": [
+            0.35239,
+            0.39073
+          ],
+          "different_meaning_served_anyway": 0.2834
+        },
+        {
+          "threshold": 0.77,
+          "hit_rate": 0.471,
+          "useful_hit_rate": 0.8284,
+          "wrong_hits": 858,
+          "hits": 2355,
+          "wrong_share_of_hits": 0.3643,
+          "wrong_share_ci": [
+            0.34513,
+            0.38397
+          ],
+          "different_meaning_served_anyway": 0.2687
+        },
+        {
+          "threshold": 0.78,
+          "hit_rate": 0.453,
+          "useful_hit_rate": 0.8046,
+          "wrong_hits": 811,
+          "hits": 2265,
+          "wrong_share_of_hits": 0.3581,
+          "wrong_share_ci": [
+            0.33857,
+            0.37803
+          ],
+          "different_meaning_served_anyway": 0.254
+        },
+        {
+          "threshold": 0.79,
+          "hit_rate": 0.4316,
+          "useful_hit_rate": 0.7786,
+          "wrong_hits": 751,
+          "hits": 2158,
+          "wrong_share_of_hits": 0.348,
+          "wrong_share_ci": [
+            0.3282,
+            0.36836
+          ],
+          "different_meaning_served_anyway": 0.2352
+        },
+        {
+          "threshold": 0.8,
+          "hit_rate": 0.4142,
+          "useful_hit_rate": 0.7598,
+          "wrong_hits": 698,
+          "hits": 2071,
+          "wrong_share_of_hits": 0.337,
+          "wrong_share_ci": [
+            0.317,
+            0.35768
+          ],
+          "different_meaning_served_anyway": 0.2186
+        },
+        {
+          "threshold": 0.81,
+          "hit_rate": 0.3976,
+          "useful_hit_rate": 0.7371,
+          "wrong_hits": 656,
+          "hits": 1988,
+          "wrong_share_of_hits": 0.33,
+          "wrong_share_ci": [
+            0.30966,
+            0.35096
+          ],
+          "different_meaning_served_anyway": 0.2054
+        },
+        {
+          "threshold": 0.82,
+          "hit_rate": 0.378,
+          "useful_hit_rate": 0.7178,
+          "wrong_hits": 593,
+          "hits": 1890,
+          "wrong_share_of_hits": 0.3138,
+          "wrong_share_ci": [
+            0.29323,
+            0.33504
+          ],
+          "different_meaning_served_anyway": 0.1857
+        },
+        {
+          "threshold": 0.83,
+          "hit_rate": 0.3542,
+          "useful_hit_rate": 0.689,
+          "wrong_hits": 526,
+          "hits": 1771,
+          "wrong_share_of_hits": 0.297,
+          "wrong_share_ci": [
+            0.27618,
+            0.31871
+          ],
+          "different_meaning_served_anyway": 0.1647
+        },
+        {
+          "threshold": 0.84,
+          "hit_rate": 0.331,
+          "useful_hit_rate": 0.6486,
+          "wrong_hits": 483,
+          "hits": 1655,
+          "wrong_share_of_hits": 0.2918,
+          "wrong_share_ci": [
+            0.27044,
+            0.31421
+          ],
+          "different_meaning_served_anyway": 0.1513
+        },
+        {
+          "threshold": 0.85,
+          "hit_rate": 0.3126,
+          "useful_hit_rate": 0.6154,
+          "wrong_hits": 451,
+          "hits": 1563,
+          "wrong_share_of_hits": 0.2885,
+          "wrong_share_ci": [
+            0.26663,
+            0.31151
+          ],
+          "different_meaning_served_anyway": 0.1412
+        },
+        {
+          "threshold": 0.86,
+          "hit_rate": 0.29,
+          "useful_hit_rate": 0.5822,
+          "wrong_hits": 398,
+          "hits": 1450,
+          "wrong_share_of_hits": 0.2745,
+          "wrong_share_ci": [
+            0.25213,
+            0.29803
+          ],
+          "different_meaning_served_anyway": 0.1246
+        },
+        {
+          "threshold": 0.87,
+          "hit_rate": 0.2652,
+          "useful_hit_rate": 0.5368,
+          "wrong_hits": 356,
+          "hits": 1326,
+          "wrong_share_of_hits": 0.2685,
+          "wrong_share_ci": [
+            0.24532,
+            0.29297
+          ],
+          "different_meaning_served_anyway": 0.1115
+        },
+        {
+          "threshold": 0.88,
+          "hit_rate": 0.2438,
+          "useful_hit_rate": 0.5025,
+          "wrong_hits": 311,
+          "hits": 1219,
+          "wrong_share_of_hits": 0.2551,
+          "wrong_share_ci": [
+            0.23145,
+            0.28034
+          ],
+          "different_meaning_served_anyway": 0.0974
+        },
+        {
+          "threshold": 0.89,
+          "hit_rate": 0.2224,
+          "useful_hit_rate": 0.4665,
+          "wrong_hits": 269,
+          "hits": 1112,
+          "wrong_share_of_hits": 0.2419,
+          "wrong_share_ci": [
+            0.21765,
+            0.26794
+          ],
+          "different_meaning_served_anyway": 0.0842
+        },
+        {
+          "threshold": 0.9,
+          "hit_rate": 0.1984,
+          "useful_hit_rate": 0.4239,
+          "wrong_hits": 226,
+          "hits": 992,
+          "wrong_share_of_hits": 0.2278,
+          "wrong_share_ci": [
+            0.2028,
+            0.25494
+          ],
+          "different_meaning_served_anyway": 0.0708
+        },
+        {
+          "threshold": 0.91,
+          "hit_rate": 0.1736,
+          "useful_hit_rate": 0.3774,
+          "wrong_hits": 186,
+          "hits": 868,
+          "wrong_share_of_hits": 0.2143,
+          "wrong_share_ci": [
+            0.18828,
+            0.24281
+          ],
+          "different_meaning_served_anyway": 0.0583
+        },
+        {
+          "threshold": 0.92,
+          "hit_rate": 0.1542,
+          "useful_hit_rate": 0.3387,
+          "wrong_hits": 159,
+          "hits": 771,
+          "wrong_share_of_hits": 0.2062,
+          "wrong_share_ci": [
+            0.17916,
+            0.23621
+          ],
+          "different_meaning_served_anyway": 0.0498
+        },
+        {
+          "threshold": 0.93,
+          "hit_rate": 0.1308,
+          "useful_hit_rate": 0.2939,
+          "wrong_hits": 123,
+          "hits": 654,
+          "wrong_share_of_hits": 0.1881,
+          "wrong_share_ci": [
+            0.15998,
+            0.21981
+          ],
+          "different_meaning_served_anyway": 0.0385
+        },
+        {
+          "threshold": 0.94,
+          "hit_rate": 0.108,
+          "useful_hit_rate": 0.2468,
+          "wrong_hits": 94,
+          "hits": 540,
+          "wrong_share_of_hits": 0.1741,
+          "wrong_share_ci": [
+            0.14443,
+            0.20833
+          ],
+          "different_meaning_served_anyway": 0.0294
+        },
+        {
+          "threshold": 0.95,
+          "hit_rate": 0.0884,
+          "useful_hit_rate": 0.2075,
+          "wrong_hits": 67,
+          "hits": 442,
+          "wrong_share_of_hits": 0.1516,
+          "wrong_share_ci": [
+            0.12116,
+            0.18801
+          ],
+          "different_meaning_served_anyway": 0.021
+        },
+        {
+          "threshold": 0.96,
+          "hit_rate": 0.0684,
+          "useful_hit_rate": 0.1621,
+          "wrong_hits": 49,
+          "hits": 342,
+          "wrong_share_of_hits": 0.1433,
+          "wrong_share_ci": [
+            0.1101,
+            0.18437
+          ],
+          "different_meaning_served_anyway": 0.0153
+        },
+        {
+          "threshold": 0.97,
+          "hit_rate": 0.0506,
+          "useful_hit_rate": 0.1217,
+          "wrong_hits": 33,
+          "hits": 253,
+          "wrong_share_of_hits": 0.1304,
+          "wrong_share_ci": [
+            0.09441,
+            0.17752
+          ],
+          "different_meaning_served_anyway": 0.0103
+        },
+        {
+          "threshold": 0.98,
+          "hit_rate": 0.034,
+          "useful_hit_rate": 0.0852,
+          "wrong_hits": 16,
+          "hits": 170,
+          "wrong_share_of_hits": 0.0941,
+          "wrong_share_ci": [
+            0.05876,
+            0.14741
+          ],
+          "different_meaning_served_anyway": 0.005
+        },
+        {
+          "threshold": 0.99,
+          "hit_rate": 0.0164,
+          "useful_hit_rate": 0.041,
+          "wrong_hits": 8,
+          "hits": 82,
+          "wrong_share_of_hits": 0.0976,
+          "wrong_share_ci": [
+            0.05027,
+            0.18087
+          ],
+          "different_meaning_served_anyway": 0.0025
+        },
+        {
+          "threshold": 0.995,
+          "hit_rate": 0.0074,
+          "useful_hit_rate": 0.0188,
+          "wrong_hits": 3,
+          "hits": 37,
+          "wrong_share_of_hits": 0.0811,
+          "wrong_share_ci": [
+            0.02796,
+            0.21301
+          ],
+          "different_meaning_served_anyway": 0.0009
+        }
+      ],
+      "most_similar_pairs_with_different_meaning": [
+        {
+          "score": 0.9974,
+          "cached": "What are some energetic words for a person who shifts from Tirupur to Chennai?",
+          "asked": "What are some energetic words for a person who shifts from Chennai to Tirupur?"
+        },
+        {
+          "score": 0.9968,
+          "cached": "What are some of the best ways to prevent deforestation?",
+          "asked": "What are the best ways to prevent deforestation?"
+        },
+        {
+          "score": 0.9966,
+          "cached": "What is the salary of Applications developer II in Oracle, India JD Edwards vertical with 3 years experience?",
+          "asked": "What is the salary of Applications developer II in Oracle, India JD Edwards vertical with 1.3 years experience?"
+        },
+        {
+          "score": 0.9964,
+          "cached": "Do dominant vendors in a space ever force customers to sign non-competes?",
+          "asked": "Do dominant customers in a space ever force vendors to sign non-competes?"
+        },
+        {
+          "score": 0.9952,
+          "cached": "Why in katy Perry -part of me song the watch get highlighted? See the image",
+          "asked": "Why in katy Perry -part of me song the watch get highlighted? See the image?"
+        }
+      ]
+    },
+    {
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "dataset": "PAWS-Wiki",
+      "file_sha256": "ae342ff12bb84b84b95f468abf5db6cb7c7bd578271299fe9c99be75b8132f4d",
+      "pairs": 8000,
+      "same_meaning_share": 0.442,
+      "chosen_threshold": null,
+      "chosen_on_held_out_half": null,
+      "held_out_curve": [
+        {
+          "threshold": 0.7,
+          "hit_rate": 0.9958,
+          "useful_hit_rate": 0.9961,
+          "wrong_hits": 2206,
+          "hits": 3983,
+          "wrong_share_of_hits": 0.5539,
+          "wrong_share_ci": [
+            0.53837,
+            0.56923
+          ],
+          "different_meaning_served_anyway": 0.9955
+        },
+        {
+          "threshold": 0.71,
+          "hit_rate": 0.9958,
+          "useful_hit_rate": 0.9961,
+          "wrong_hits": 2206,
+          "hits": 3983,
+          "wrong_share_of_hits": 0.5539,
+          "wrong_share_ci": [
+            0.53837,
+            0.56923
+          ],
+          "different_meaning_served_anyway": 0.9955
+        },
+        {
+          "threshold": 0.72,
+          "hit_rate": 0.9958,
+          "useful_hit_rate": 0.9961,
+          "wrong_hits": 2206,
+          "hits": 3983,
+          "wrong_share_of_hits": 0.5539,
+          "wrong_share_ci": [
+            0.53837,
+            0.56923
+          ],
+          "different_meaning_served_anyway": 0.9955
+        },
+        {
+          "threshold": 0.73,
+          "hit_rate": 0.994,
+          "useful_hit_rate": 0.9955,
+          "wrong_hits": 2200,
+          "hits": 3976,
+          "wrong_share_of_hits": 0.5533,
+          "wrong_share_ci": [
+            0.53782,
+            0.56871
+          ],
+          "different_meaning_served_anyway": 0.9928
+        },
+        {
+          "threshold": 0.74,
+          "hit_rate": 0.992,
+          "useful_hit_rate": 0.9938,
+          "wrong_hits": 2195,
+          "hits": 3968,
+          "wrong_share_of_hits": 0.5532,
+          "wrong_share_ci": [
+            0.53766,
+            0.56859
+          ],
+          "different_meaning_served_anyway": 0.9905
+        },
+        {
+          "threshold": 0.75,
+          "hit_rate": 0.991,
+          "useful_hit_rate": 0.9933,
+          "wrong_hits": 2192,
+          "hits": 3964,
+          "wrong_share_of_hits": 0.553,
+          "wrong_share_ci": [
+            0.53746,
+            0.5684
+          ],
+          "different_meaning_served_anyway": 0.9892
+        },
+        {
+          "threshold": 0.76,
+          "hit_rate": 0.9895,
+          "useful_hit_rate": 0.9927,
+          "wrong_hits": 2187,
+          "hits": 3958,
+          "wrong_share_of_hits": 0.5526,
+          "wrong_share_ci": [
+            0.53702,
+            0.56798
+          ],
+          "different_meaning_served_anyway": 0.9869
+        },
+        {
+          "threshold": 0.77,
+          "hit_rate": 0.989,
+          "useful_hit_rate": 0.9922,
+          "wrong_hits": 2186,
+          "hits": 3956,
+          "wrong_share_of_hits": 0.5526,
+          "wrong_share_ci": [
+            0.53704,
+            0.56801
+          ],
+          "different_meaning_served_anyway": 0.9865
+        },
+        {
+          "threshold": 0.78,
+          "hit_rate": 0.9872,
+          "useful_hit_rate": 0.9916,
+          "wrong_hits": 2180,
+          "hits": 3949,
+          "wrong_share_of_hits": 0.552,
+          "wrong_share_ci": [
+            0.53649,
+            0.56749
+          ],
+          "different_meaning_served_anyway": 0.9838
+        },
+        {
+          "threshold": 0.79,
+          "hit_rate": 0.985,
+          "useful_hit_rate": 0.9882,
+          "wrong_hits": 2177,
+          "hits": 3940,
+          "wrong_share_of_hits": 0.5525,
+          "wrong_share_ci": [
+            0.53697,
+            0.56801
+          ],
+          "different_meaning_served_anyway": 0.9824
+        },
+        {
+          "threshold": 0.8,
+          "hit_rate": 0.9828,
+          "useful_hit_rate": 0.9877,
+          "wrong_hits": 2169,
+          "hits": 3931,
+          "wrong_share_of_hits": 0.5518,
+          "wrong_share_ci": [
+            0.53618,
+            0.56726
+          ],
+          "different_meaning_served_anyway": 0.9788
+        },
+        {
+          "threshold": 0.81,
+          "hit_rate": 0.9818,
+          "useful_hit_rate": 0.986,
+          "wrong_hits": 2168,
+          "hits": 3927,
+          "wrong_share_of_hits": 0.5521,
+          "wrong_share_ci": [
+            0.53648,
+            0.56757
+          ],
+          "different_meaning_served_anyway": 0.9783
+        },
+        {
+          "threshold": 0.82,
+          "hit_rate": 0.9772,
+          "useful_hit_rate": 0.9843,
+          "wrong_hits": 2153,
+          "hits": 3909,
+          "wrong_share_of_hits": 0.5508,
+          "wrong_share_ci": [
+            0.53514,
+            0.56632
+          ],
+          "different_meaning_served_anyway": 0.9716
+        },
+        {
+          "threshold": 0.83,
+          "hit_rate": 0.9755,
+          "useful_hit_rate": 0.9821,
+          "wrong_hits": 2150,
+          "hits": 3902,
+          "wrong_share_of_hits": 0.551,
+          "wrong_share_ci": [
+            0.53535,
+            0.56655
+          ],
+          "different_meaning_served_anyway": 0.9702
+        },
+        {
+          "threshold": 0.84,
+          "hit_rate": 0.9712,
+          "useful_hit_rate": 0.9781,
+          "wrong_hits": 2140,
+          "hits": 3885,
+          "wrong_share_of_hits": 0.5508,
+          "wrong_share_ci": [
+            0.53515,
+            0.56642
+          ],
+          "different_meaning_served_anyway": 0.9657
+        },
+        {
+          "threshold": 0.85,
+          "hit_rate": 0.9673,
+          "useful_hit_rate": 0.9748,
+          "wrong_hits": 2130,
+          "hits": 3869,
+          "wrong_share_of_hits": 0.5505,
+          "wrong_share_ci": [
+            0.53481,
+            0.56615
+          ],
+          "different_meaning_served_anyway": 0.9612
+        },
+        {
+          "threshold": 0.86,
+          "hit_rate": 0.9637,
+          "useful_hit_rate": 0.9709,
+          "wrong_hits": 2123,
+          "hits": 3855,
+          "wrong_share_of_hits": 0.5507,
+          "wrong_share_ci": [
+            0.53497,
+            0.56636
+          ],
+          "different_meaning_served_anyway": 0.958
+        },
+        {
+          "threshold": 0.87,
+          "hit_rate": 0.9605,
+          "useful_hit_rate": 0.9675,
+          "wrong_hits": 2116,
+          "hits": 3842,
+          "wrong_share_of_hits": 0.5508,
+          "wrong_share_ci": [
+            0.53498,
+            0.56642
+          ],
+          "different_meaning_served_anyway": 0.9549
+        },
+        {
+          "threshold": 0.88,
+          "hit_rate": 0.9527,
+          "useful_hit_rate": 0.9636,
+          "wrong_hits": 2092,
+          "hits": 3811,
+          "wrong_share_of_hits": 0.5489,
+          "wrong_share_ci": [
+            0.5331,
+            0.56468
+          ],
+          "different_meaning_served_anyway": 0.944
+        },
+        {
+          "threshold": 0.89,
+          "hit_rate": 0.943,
+          "useful_hit_rate": 0.9557,
+          "wrong_hits": 2067,
+          "hits": 3772,
+          "wrong_share_of_hits": 0.548,
+          "wrong_share_ci": [
+            0.53206,
+            0.56381
+          ],
+          "different_meaning_served_anyway": 0.9328
+        },
+        {
+          "threshold": 0.9,
+          "hit_rate": 0.9313,
+          "useful_hit_rate": 0.9501,
+          "wrong_hits": 2030,
+          "hits": 3725,
+          "wrong_share_of_hits": 0.545,
+          "wrong_share_ci": [
+            0.52894,
+            0.5609
+          ],
+          "different_meaning_served_anyway": 0.9161
+        },
+        {
+          "threshold": 0.91,
+          "hit_rate": 0.9185,
+          "useful_hit_rate": 0.9395,
+          "wrong_hits": 1998,
+          "hits": 3674,
+          "wrong_share_of_hits": 0.5438,
+          "wrong_share_ci": [
+            0.52768,
+            0.55987
+          ],
+          "different_meaning_served_anyway": 0.9016
+        },
+        {
+          "threshold": 0.92,
+          "hit_rate": 0.898,
+          "useful_hit_rate": 0.926,
+          "wrong_hits": 1940,
+          "hits": 3592,
+          "wrong_share_of_hits": 0.5401,
+          "wrong_share_ci": [
+            0.52376,
+            0.55634
+          ],
+          "different_meaning_served_anyway": 0.8755
+        },
+        {
+          "threshold": 0.93,
+          "hit_rate": 0.8745,
+          "useful_hit_rate": 0.9148,
+          "wrong_hits": 1866,
+          "hits": 3498,
+          "wrong_share_of_hits": 0.5334,
+          "wrong_share_ci": [
+            0.51689,
+            0.54993
+          ],
+          "different_meaning_served_anyway": 0.8421
+        },
+        {
+          "threshold": 0.94,
+          "hit_rate": 0.8485,
+          "useful_hit_rate": 0.8946,
+          "wrong_hits": 1798,
+          "hits": 3394,
+          "wrong_share_of_hits": 0.5298,
+          "wrong_share_ci": [
+            0.51294,
+            0.54651
+          ],
+          "different_meaning_served_anyway": 0.8114
+        },
+        {
+          "threshold": 0.95,
+          "hit_rate": 0.8127,
+          "useful_hit_rate": 0.8711,
+          "wrong_hits": 1697,
+          "hits": 3251,
+          "wrong_share_of_hits": 0.522,
+          "wrong_share_ci": [
+            0.50481,
+            0.53913
+          ],
+          "different_meaning_served_anyway": 0.7658
+        },
+        {
+          "threshold": 0.96,
+          "hit_rate": 0.7542,
+          "useful_hit_rate": 0.8274,
+          "wrong_hits": 1541,
+          "hits": 3017,
+          "wrong_share_of_hits": 0.5108,
+          "wrong_share_ci": [
+            0.49293,
+            0.52858
+          ],
+          "different_meaning_served_anyway": 0.6954
+        },
+        {
+          "threshold": 0.97,
+          "hit_rate": 0.6645,
+          "useful_hit_rate": 0.7567,
+          "wrong_hits": 1308,
+          "hits": 2658,
+          "wrong_share_of_hits": 0.4921,
+          "wrong_share_ci": [
+            0.47312,
+            0.5111
+          ],
+          "different_meaning_served_anyway": 0.5903
+        },
+        {
+          "threshold": 0.98,
+          "hit_rate": 0.5347,
+          "useful_hit_rate": 0.639,
+          "wrong_hits": 999,
+          "hits": 2139,
+          "wrong_share_of_hits": 0.467,
+          "wrong_share_ci": [
+            0.44598,
+            0.48822
+          ],
+          "different_meaning_served_anyway": 0.4508
+        },
+        {
+          "threshold": 0.99,
+          "hit_rate": 0.3225,
+          "useful_hit_rate": 0.4226,
+          "wrong_hits": 536,
+          "hits": 1290,
+          "wrong_share_of_hits": 0.4155,
+          "wrong_share_ci": [
+            0.3889,
+            0.44261
+          ],
+          "different_meaning_served_anyway": 0.2419
+        },
+        {
+          "threshold": 0.995,
+          "hit_rate": 0.1565,
+          "useful_hit_rate": 0.2304,
+          "wrong_hits": 215,
+          "hits": 626,
+          "wrong_share_of_hits": 0.3435,
+          "wrong_share_ci": [
+            0.30731,
+            0.3815
+          ],
+          "different_meaning_served_anyway": 0.097
+        }
+      ],
+      "most_similar_pairs_with_different_meaning": [
+        {
+          "score": 1.0,
+          "cached": "The estimated middle income for a household in the city in 2013 was $ 63,121 , while the median income for a household in the city was $ 78,090 .",
+          "asked": "The estimated middle income for a household in the city in 2013 was $ 63,121 , while the median income for a household in the city was $ 78,090 ."
+        },
+        {
+          "score": 1.0,
+          "cached": "It is present in Asia in Japan .",
+          "asked": "It is present in Asia in Japan ."
+        },
+        {
+          "score": 1.0,
+          "cached": "This is a list of international sporting events in the Greater Manila Area in the Philippines :",
+          "asked": "This is a list of international sporting events in the Greater Manila Area in the Philippines :"
+        },
+        {
+          "score": 1.0,
+          "cached": "To read about the background to these events , see the history of Malaysia .",
+          "asked": "To read about the background to these events , see the history of Malaysia ."
+        },
+        {
+          "score": 0.9999,
+          "cached": "Lydia Yeamans was born during a trip from Melbourne to Sydney off the coast of South Australia .",
+          "asked": "Lydia Yeamans was born during a trip from Sydney to Melbourne off the coast of South Australia ."
+        }
+      ]
+    }
+  ]
+}

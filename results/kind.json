@@ -1,0 +1,40 @@
+{
+  "clients": 30,
+  "rollout": {
+    "pods_replaced": 3,
+    "seconds": 15.6,
+    "streams": 366,
+    "dropped": 0,
+    "errors": [],
+    "finished_by_a_pod_already_told_to_stop": 31,
+    "longest_finish_after_stop_s": 7.2
+  },
+  "crash": {
+    "streams": 160,
+    "open_when_killed": 30,
+    "open_on_the_killed_pod": 10,
+    "failed": 17,
+    "failed_mid_stream_on_the_killed_pod": 10,
+    "failed_on_other_pods": 0,
+    "refused_before_reaching_a_pod": 7,
+    "last_failure_after_s": 0.2,
+    "pod_ready_again_after_s": 4.0,
+    "errors": [
+      "ClientConnectorError: Cannot connect to host turnpike:80 ssl:default [Connect call failed ('10.96.110.213', 80)]",
+      "ClientPayloadError: Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+    ],
+    "failures_once_recovered": 0,
+    "ledger": {
+      "name": "load",
+      "rpm": 100000,
+      "tpm": 100000000,
+      "budget_usd": 100.0,
+      "period": "month",
+      "redact": false,
+      "spent_usd": 0.0541388,
+      "reserved_usd": 0.0,
+      "expired_usd": 0.0024064,
+      "open_holds": 0
+    }
+  }
+}

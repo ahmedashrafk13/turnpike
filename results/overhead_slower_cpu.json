@@ -1,0 +1,160 @@
+{
+  "environment": {
+    "when": "2026-12-24T01:57:54+00:00",
+    "python": "3.13.18",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cores": 2,
+    "runner": "GitHub Actions",
+    "run_url": "https://github.com/ahmedashrafk13/turnpike/actions/runs/51486786540"
+  },
+  "provider_delay_ms": 20,
+  "runs": [
+    {
+      "measure": "full response",
+      "gateway_requests_per_s": 50,
+      "samples_each": [
+        1005,
+        1005
+      ],
+      "p50": {
+        "direct_ms": 21.135,
+        "gateway_ms": 22.946,
+        "added": {
+          "ms": 1.81,
+          "low": 1.76,
+          "high": 1.851
+        }
+      },
+      "p95": {
+        "direct_ms": 21.983,
+        "gateway_ms": 23.936,
+        "added": {
+          "ms": 1.953,
+          "low": 1.77,
+          "high": 2.196
+        }
+      },
+      "p99": {
+        "direct_ms": 22.497,
+        "gateway_ms": 24.475,
+        "added": {
+          "ms": 1.978,
+          "low": 1.787,
+          "high": 2.377
+        }
+      }
+    },
+    {
+      "measure": "full response",
+      "gateway_requests_per_s": 200,
+      "samples_each": [
+        4022,
+        4022
+      ],
+      "p50": {
+        "direct_ms": 21.028,
+        "gateway_ms": 22.984,
+        "added": {
+          "ms": 1.957,
+          "low": 1.928,
+          "high": 1.984
+        }
+      },
+      "p95": {
+        "direct_ms": 21.627,
+        "gateway_ms": 24.562,
+        "added": {
+          "ms": 2.935,
+          "low": 2.841,
+          "high": 3.009
+        }
+      },
+      "p99": {
+        "direct_ms": 22.035,
+        "gateway_ms": 25.609,
+        "added": {
+          "ms": 3.574,
+          "low": 3.378,
+          "high": 3.834
+        }
+      }
+    },
+    {
+      "measure": "time to first chunk",
+      "gateway_requests_per_s": 50,
+      "samples_each": [
+        1005,
+        1005
+      ],
+      "p50": {
+        "direct_ms": 21.228,
+        "gateway_ms": 23.538,
+        "added": {
+          "ms": 2.309,
+          "low": 2.256,
+          "high": 2.378
+        }
+      },
+      "p95": {
+        "direct_ms": 22.213,
+        "gateway_ms": 25.5,
+        "added": {
+          "ms": 3.288,
+          "low": 3.142,
+          "high": 3.728
+        }
+      },
+      "p99": {
+        "direct_ms": 22.676,
+        "gateway_ms": 26.731,
+        "added": {
+          "ms": 4.055,
+          "low": 3.769,
+          "high": 4.296
+        }
+      }
+    },
+    {
+      "measure": "time to first chunk",
+      "gateway_requests_per_s": 200,
+      "samples_each": [
+        4022,
+        4022
+      ],
+      "p50": {
+        "direct_ms": 21.326,
+        "gateway_ms": 24.367,
+        "added": {
+          "ms": 3.041,
+          "low": 2.962,
+          "high": 3.122
+        }
+      },
+      "p95": {
+        "direct_ms": 22.615,
+        "gateway_ms": 28.3,
+        "added": {
+          "ms": 5.685,
+          "low": 5.448,
+          "high": 5.927
+        }
+      },
+      "p99": {
+        "direct_ms": 23.352,
+        "gateway_ms": 30.765,
+        "added": {
+          "ms": 7.414,
+          "low": 6.779,
+          "high": 7.687
+        }
+      }
+    }
+  ],
+  "saturation": {
+    "clients": 32,
+    "seconds": 8,
+    "requests_per_s": 685.2,
+    "ceiling_from_provider_delay": 1600.0
+  }
+}

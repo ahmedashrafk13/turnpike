@@ -1,0 +1,122 @@
+{
+  "environment": {
+    "when": "2026-12-24T02:25:02+00:00",
+    "python": "3.13.18",
+    "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "cores": 2,
+    "runner": "GitHub Actions",
+    "run_url": "https://github.com/ahmedashrafk13/turnpike/actions/runs/51490995703"
+  },
+  "callers": 500,
+  "gateways": 2,
+  "budget_usd": 0.00736,
+  "budget_in_calls": 100,
+  "trials": [
+    {
+      "check_then_add": {
+        "served": 500,
+        "provider_billed_usd": 0.0368,
+        "share_of_budget": 5.0
+      },
+      "turnpike": {
+        "served": 23,
+        "provider_billed_usd": 0.0016928,
+        "share_of_budget": 0.23,
+        "ledger_equals_provider_bill": true,
+        "open_holds": 0
+      },
+      "turnpike_with_retries": {
+        "served": 96,
+        "provider_billed_usd": 0.0070656,
+        "share_of_budget": 0.96,
+        "ledger_equals_provider_bill": true,
+        "open_holds": 0
+      }
+    },
+    {
+      "check_then_add": {
+        "served": 500,
+        "provider_billed_usd": 0.0368,
+        "share_of_budget": 5.0
+      },
+      "turnpike": {
+        "served": 23,
+        "provider_billed_usd": 0.0016928,
+        "share_of_budget": 0.23,
+        "ledger_equals_provider_bill": true,
+        "open_holds": 0
+      },
+      "turnpike_with_retries": {
+        "served": 96,
+        "provider_billed_usd": 0.0070656,
+        "share_of_budget": 0.96,
+        "ledger_equals_provider_bill": true,
+        "open_holds": 0
+      }
+    },
+    {
+      "check_then_add": {
+        "served": 500,
+        "provider_billed_usd": 0.0368,
+        "share_of_budget": 5.0
+      },
+      "turnpike": {
+        "served": 24,
+        "provider_billed_usd": 0.0017664,
+        "share_of_budget": 0.24,
+        "ledger_equals_provider_bill": true,
+        "open_holds": 0
+      },
+      "turnpike_with_retries": {
+        "served": 96,
+        "provider_billed_usd": 0.0070656,
+        "share_of_budget": 0.96,
+        "ledger_equals_provider_bill": true,
+        "open_holds": 0
+      }
+    },
+    {
+      "check_then_add": {
+        "served": 500,
+        "provider_billed_usd": 0.0368,
+        "share_of_budget": 5.0
+      },
+      "turnpike": {
+        "served": 41,
+        "provider_billed_usd": 0.0030176,
+        "share_of_budget": 0.41,
+        "ledger_equals_provider_bill": true,
+        "open_holds": 0
+      },
+      "turnpike_with_retries": {
+        "served": 96,
+        "provider_billed_usd": 0.0070656,
+        "share_of_budget": 0.96,
+        "ledger_equals_provider_bill": true,
+        "open_holds": 0
+      }
+    },
+    {
+      "check_then_add": {
+        "served": 500,
+        "provider_billed_usd": 0.0368,
+        "share_of_budget": 5.0
+      },
+      "turnpike": {
+        "served": 41,
+        "provider_billed_usd": 0.0030176,
+        "share_of_budget": 0.41,
+        "ledger_equals_provider_bill": true,
+        "open_holds": 0
+      },
+      "turnpike_with_retries": {
+        "served": 96,
+        "provider_billed_usd": 0.0070656,
+        "share_of_budget": 0.96,
+        "ledger_equals_provider_bill": true,
+        "open_holds": 0
+      }
+    }
+  ]
+}
