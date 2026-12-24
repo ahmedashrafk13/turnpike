@@ -43,6 +43,7 @@ class AttemptError(Exception):
         billed: bool = False,
         status: int | None = None,
         body: dict[str, Any] | None = None,
+        retry_after_s: float | None = None,
     ) -> None:
         super().__init__(kind if status is None else f"{kind} ({status})")
         self.kind = kind
@@ -52,6 +53,7 @@ class AttemptError(Exception):
         """Whether the provider may have done the work, so its cost is unknown, not zero."""
         self.status = status
         self.body = body
+        self.retry_after_s = retry_after_s
 
 
 class UpstreamStream:
@@ -203,5 +205,10 @@ async def _status_error(response: aiohttp.ClientResponse) -> AttemptError:
         # client must not see the detail.
         return AttemptError("misconfigured", status=status)
     if status == 429:
-        return AttemptError("rate_limited", status=status)
+        seconds = response.headers.get("retry-after", "")
+        return AttemptError(
+            "rate_limited",
+            status=status,
+            retry_after_s=float(seconds) if seconds.isdecimal() else None,
+        )
     return AttemptError("server_error", status=status)

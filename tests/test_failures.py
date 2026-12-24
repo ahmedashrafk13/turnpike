@@ -99,6 +99,14 @@ async def test_provider_credentials_problem_is_not_shown(make_stack: StackFactor
     assert "fake 401" not in await response.text()
 
 
+async def test_provider_rate_limit_is_passed_on_with_its_wait(make_stack: StackFactory) -> None:
+    stack = await make_stack(targets=1)
+    stack.a.behaviour.mode = "429"
+    response = await stack.post(chat())
+    assert response.status == 429
+    assert response.headers["retry-after"] == "7"
+
+
 async def test_retries_the_only_provider(make_stack: StackFactory) -> None:
     stack = await make_stack(targets=1, model={"rounds": 3})
     stack.a.behaviour.mode = "503"

@@ -376,6 +376,15 @@ class Gateway:
                 type_="server_error",
                 retry_after_s=self.settings.breaker.cooldown_s,
             )
+        if exc.last_error.kind == "rate_limited":
+            # Passed on as what it is, so clients back off for as long as the provider asked.
+            return GatewayError(
+                429,
+                "every provider is over its rate limit",
+                code="rate_limit_exceeded",
+                type_="upstream_rate_limit",
+                retry_after_s=exc.last_error.retry_after_s or 1,
+            )
         return GatewayError(
             502,
             f"every provider failed, the last one with {exc.last_error.kind}",

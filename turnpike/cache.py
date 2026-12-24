@@ -80,7 +80,7 @@ class ResponseCache:
         parts = [row.split(b"|", 1) for row in rows]
         matrix = np.frombuffer(b"".join(p[1] for p in parts), dtype=np.float32)
         scores = matrix.reshape(len(parts), -1) @ vector
-        best = int(scores.argmax())
+        best = int(np.argmax(scores))
         if scores[best] < spec.threshold:
             return None
         raw = await self._redis.get(parts[best][0])

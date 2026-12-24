@@ -93,6 +93,7 @@ class FakeProvider:
                 return web.json_response(
                     {"error": {"message": f"fake {mode}", "type": "fake", "code": mode}},
                     status=int(mode),
+                    headers={"retry-after": "7"} if mode == "429" else None,
                 )
             if mode == "hang":
                 await asyncio.sleep(3600)
