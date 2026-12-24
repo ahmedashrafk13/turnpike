@@ -31,6 +31,7 @@ jobs:
           - { python: "3.13", redis: "redis:8" }
           - { python: "3.14", redis: "valkey/valkey:8" }
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     services:
       redis:
         image: ${{ matrix.redis }}
@@ -117,6 +118,7 @@ jobs:
         with: { version: v4.3.3 }
       - uses: helm/kind-action@v1
         with:
+          version: v0.33.0
           cluster_name: turnpike
           config: deploy/kind/cluster.yaml
           node_image: kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed

@@ -1,5 +1,6 @@
-# Runs against a mocked AWS provider: no account, no credentials and no cost. It checks what this
-# configuration asks for. It cannot show that AWS would accept it.
+# Runs against a mocked AWS provider: no account, no credentials and no cost. The random provider
+# is real, because it needs none. The tests check what this configuration asks for. They cannot
+# show that AWS would accept it.
 
 mock_provider "aws" {
   mock_data "aws_availability_zones" {
@@ -15,8 +16,6 @@ mock_provider "aws" {
     defaults = { id = "lt-0123456789abcdef0", latest_version = 1 }
   }
 }
-
-mock_provider "random" {}
 
 variables {
   admin_principal_arn = "arn:aws:iam::123456789012:role/admin"

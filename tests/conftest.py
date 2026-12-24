@@ -36,7 +36,7 @@ PRICE = {"input": 1.0, "output": 4.0}
 
 
 async def fresh_redis() -> Redis:
-    if REDIS_URL is None:
+    if not REDIS_URL:
         from fakeredis import FakeAsyncRedis
 
         return cast(Redis, FakeAsyncRedis(max_connections=1000))
