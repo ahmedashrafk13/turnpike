@@ -145,7 +145,10 @@ class Gateway:
     async def drain(self) -> None:
         """Wait for settlements that are still being written."""
         while self._background:
-            await asyncio.gather(*self._background)
+            # Finished tasks are dropped here and not left to their callbacks. Waiting on tasks that
+            # are all done may not give the event loop a turn, so the callbacks might never run.
+            done, _ = await asyncio.wait(self._background)
+            self._background -= done
 
     async def authenticate(self, headers: Mapping[str, str]) -> Principal:
         scheme, _, key = headers.get("authorization", "").partition(" ")

@@ -65,7 +65,7 @@ async def test_sampled_replies_are_not_reused_unless_asked(cached: Stack) -> Non
     assert cached.a.stats.calls == 2
     for _ in range(2):
         await cached.post(chat(), x_turnpike_cache="on")
-        await cached.gateway.drain()
+        await cached.state()
     assert cached.a.stats.calls == 3
     await cached.post(chat(temperature=0), x_turnpike_cache="off")
     assert cached.a.stats.calls == 4
@@ -79,7 +79,7 @@ async def test_any_difference_in_the_request_misses(
     cached: Stack, change: dict[str, object]
 ) -> None:
     await cached.post(chat(temperature=0))
-    await cached.gateway.drain()
+    await cached.state()
     response = await cached.post(chat(temperature=0) | change)
     assert response.headers["x-turnpike-cache"] == "miss"
 
@@ -89,7 +89,7 @@ async def test_truncated_and_broken_replies_are_not_stored(cached: Stack) -> Non
     cached.a.behaviour.mode = "truncate_stream"
     await (await cached.post(chat(temperature=0, stream=True))).read()
     cached.a.behaviour.mode = "ok"
-    await cached.gateway.drain()
+    await cached.state()
     for body in (chat(temperature=0, max_tokens=2), chat(temperature=0, stream=True)):
         assert (await cached.post(body)).headers["x-turnpike-cache"] == "miss"
 
@@ -140,7 +140,7 @@ async def test_semantic_cache_end_to_end(make_stack: StackFactory) -> None:
         team=Team("acme", rpm=100, tpm=100_000, budget_usd=1),
     )
     await stack.post(chat("tell me about river deltas", temperature=0))
-    await stack.gateway.drain()
+    await stack.state()
     response = await stack.post(chat("about river deltas tell me", temperature=0))
     assert response.headers["x-turnpike-cache"] == "semantic"
     assert stack.a.stats.calls == 1

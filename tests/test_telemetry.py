@@ -18,7 +18,7 @@ async def test_one_trace_shows_the_request_the_call_and_each_attempt(stack: Stac
         chat("a private question", temperature=0.5), traceparent=f"00-{TRACE}-b7ad6b7169203331-01"
     )
     await response.read()
-    await stack.gateway.drain()
+    await stack.state()
     first, second, inference, server = sorted(
         stack.spans.get_finished_spans(), key=lambda s: s.end_time or 0
     )
@@ -46,7 +46,7 @@ async def test_one_trace_shows_the_request_the_call_and_each_attempt(stack: Stac
 
 async def test_metrics_page_has_the_semantic_convention_names(stack: Stack) -> None:
     await (await stack.post(chat(stream=True))).read()
-    await stack.gateway.drain()
+    await stack.state()
     async with stack.http.get(f"{stack.base_url}/metrics") as response:
         page = await response.text()
     for name in (

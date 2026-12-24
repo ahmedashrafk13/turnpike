@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import replace
 from typing import Any
 
@@ -213,11 +214,19 @@ async def test_many_clients_cannot_overspend(make_stack: StackFactory) -> None:
     """The race the ledger exists for, from outside: 150 callers, money for a few."""
     team = Team("acme", rpm=100_000, tpm=100_000_000, budget_usd=0.002)
     stack = await make_stack(team=team, behaviour=Behaviour(first_chunk_ms=20))
-    import asyncio
-
     responses = await asyncio.gather(*(stack.post(chat(f"q {i}")) for i in range(150)))
     served = sum(r.status == 200 for r in responses)
     assert 0 < served < 150
     state = await stack.state()
     assert state.spent == provider_cost(stack) <= usd_to_nano(0.002)
     assert state.reserved == 0
+
+
+async def test_drain_ends_when_every_settlement_is_already_done(stack: Stack) -> None:
+    async def settled() -> None:
+        pass
+
+    task = asyncio.create_task(settled())
+    await task
+    stack.gateway._background.add(task)
+    await asyncio.wait_for(stack.gateway.drain(), timeout=1)
