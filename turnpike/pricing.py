@@ -53,12 +53,17 @@ class Usage:
 def cost_nano(price: Price, usage: Usage) -> int:
     cached_price = price.input if price.cached_input is None else price.cached_input
     cached = min(usage.cached_tokens, usage.prompt_tokens)
-    # Dollars per million tokens times 1000 is nano-dollars per token.
-    return math.ceil(
-        (usage.prompt_tokens - cached) * price.input * 1000
-        + cached * cached_price * 1000
-        + usage.completion_tokens * price.output * 1000
+    pico = (
+        (usage.prompt_tokens - cached) * _pico_per_token(price.input)
+        + cached * _pico_per_token(cached_price)
+        + usage.completion_tokens * _pico_per_token(price.output)
     )
+    return -(-pico // 1000)
+
+
+def _pico_per_token(usd_per_million: float) -> int:
+    """Whole numbers from here on: rounding up a sum of floats can charge a unit too much."""
+    return round(usd_per_million * 1_000_000)
 
 
 @dataclass(frozen=True, slots=True)

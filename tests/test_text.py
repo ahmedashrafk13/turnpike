@@ -86,6 +86,8 @@ def test_cached_input_is_cheaper_and_prices_are_exact() -> None:
     price = Price(input=0.4, cached_input=0.1, output=1.6)
     assert cost_nano(price, Usage(1_000_000, 1_000_000, 0)) == 2_000_000_000
     assert cost_nano(price, Usage(1000, 0, 400)) == 600 * 400 + 400 * 100
+    # In floating point this sum is a hair over 82,400 and rounds up to 82,401.
+    assert cost_nano(price, Usage(22, 46)) == 82_400
 
 
 def _split(draw: st.DrawFn, text: str) -> list[str]:
