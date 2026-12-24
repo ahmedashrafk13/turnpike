@@ -22,6 +22,8 @@ class Breaker:
         self._spec = spec
         self._clock = clock
         self._calls: deque[tuple[float, bool]] = deque()
+        self._failures = 0
+        self._streak = 0
         self._opened_at: float | None = None
         self._probing = False
 
@@ -48,20 +50,22 @@ class Breaker:
             if outcome == "success":
                 self._opened_at = None
                 self._calls.clear()
+                self._failures = self._streak = 0
             elif outcome == "failure":
                 self._opened_at = self._clock()
             return
         if outcome == "neutral" or self._opened_at is not None:
             # Calls that began before the breaker opened say nothing about recovery.
             return
-        now = self._clock()
-        self._calls.append((now, outcome == "failure"))
-        while self._calls and self._calls[0][0] < now - self._spec.window_s:
-            self._calls.popleft()
-        failures = sum(failed for _, failed in self._calls)
-        if len(self._calls) >= self._spec.min_calls and failures >= self._spec.failure_rate * len(
-            self._calls
-        ):
+        now, failed = self._clock(), outcome == "failure"
+        self._calls.append((now, failed))
+        self._failures += failed
+        self._streak = self._streak + 1 if failed else 0
+        while self._calls[0][0] < now - self._spec.window_s:
+            self._failures -= self._calls.popleft()[1]
+        total = len(self._calls)
+        flaky = total >= self._spec.min_calls and self._failures >= self._spec.failure_rate * total
+        if flaky or self._streak >= self._spec.consecutive_failures:
             self._opened_at = now
 
 

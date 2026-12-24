@@ -78,6 +78,13 @@ class ModelSpec(_Strict):
 
 
 class BreakerSpec(_Strict):
+    """Opens after `consecutive_failures`, or when `failure_rate` of the calls in a window fail.
+
+    The first rule catches a provider that is down. The rate alone would be slow to, because the
+    successes from before the outage stay in the window. The second catches one that is flaky.
+    """
+
+    consecutive_failures: int = Field(default=5, ge=1)
     window_s: float = Field(default=30.0, gt=0)
     min_calls: int = Field(default=5, ge=1)
     failure_rate: float = Field(default=0.5, gt=0, le=1)

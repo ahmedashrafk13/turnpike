@@ -5,7 +5,9 @@ import pytest
 from turnpike.breaker import Breaker, Outcome
 from turnpike.config import BreakerSpec
 
-SPEC = BreakerSpec(window_s=30, min_calls=4, failure_rate=0.5, cooldown_s=10)
+SPEC = BreakerSpec(
+    window_s=30, min_calls=4, failure_rate=0.5, consecutive_failures=6, cooldown_s=10
+)
 
 
 class Clock:
@@ -48,6 +50,24 @@ def test_opens_on_the_failure_rate_and_not_before_enough_calls(breaker: Breaker)
     call(breaker, "success")
     assert state(breaker) == "open"
     assert breaker.acquire() is None
+
+
+def test_a_dead_provider_is_noticed_however_long_it_was_healthy(breaker: Breaker) -> None:
+    for _ in range(1000):
+        call(breaker, "success")
+    for _ in range(5):
+        call(breaker, "failure")
+    assert state(breaker) == "closed"
+    call(breaker, "failure")
+    assert state(breaker) == "open"
+
+
+def test_a_success_ends_the_run_of_failures(breaker: Breaker) -> None:
+    for _ in range(100):
+        call(breaker, "success")
+    for outcome in ("failure",) * 5 + ("success",) + ("failure",) * 5:
+        call(breaker, outcome)
+    assert state(breaker) == "closed"
 
 
 def test_old_failures_leave_the_window(breaker: Breaker, clock: Clock) -> None:

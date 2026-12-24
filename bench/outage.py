@@ -29,6 +29,7 @@ RATE = 20
 HEALTHY_S, OUTAGE_S, AFTER_S = 8, 20, 15
 FIRST_CHUNK_TIMEOUT_S = 2.0
 COOLDOWN_S = 5.0
+LIMITS = ("min_calls", "consecutive_failures")
 SETUPS = ("no fallback", "fallback", "fallback and breaker")
 OUTAGES = {"errors": "503", "hangs": "hang"}
 
@@ -71,9 +72,9 @@ async def run(setup: str, outage: str, mode: str) -> dict[str, Any]:
         },
         "breaker": {
             # A threshold that cannot be reached is the same as having no breaker.
-            "min_calls": 5 if setup == "fallback and breaker" else 10**9,
             "cooldown_s": COOLDOWN_S,
-        },
+        }
+        | ({} if setup == "fallback and breaker" else dict.fromkeys(LIMITS, 10**9)),
     }
     team, key = await new_team(f"bench-outage-{outage}-{SETUPS.index(setup)}")
     primary = fakes["primary"]
