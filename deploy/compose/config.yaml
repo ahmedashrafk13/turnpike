@@ -1,0 +1,10 @@
+providers:
+  provider-a: { base_url: "http://provider-a:9001/v1", first_chunk_timeout_s: 2 }
+  provider-b: { base_url: "http://provider-b:9001/v1", first_chunk_timeout_s: 2 }
+models:
+  fast:
+    max_output_tokens: 512
+    cache: { ttl_s: 60 }
+    targets:
+      - { provider: provider-a, model: fake-a, price: { input: 0.4, output: 1.6 } }
+      - { provider: provider-b, model: fake-b, price: { input: 0.6, output: 2.4 } }
