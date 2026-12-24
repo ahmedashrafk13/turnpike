@@ -89,16 +89,17 @@ def wilson(hits: int, total: int) -> list[float]:
 
 def at(threshold: float, scores: NDArray[np.float64], same: NDArray[np.bool_]) -> dict[str, Any]:
     hit = scores >= threshold
-    hits, wrong = int(hit.sum()), int((hit & ~same).sum())
+    hits, wrong = int(np.count_nonzero(hit)), int(np.count_nonzero(hit & ~same))
+    alike = int(np.count_nonzero(same))
     return {
         "threshold": threshold,
         "hit_rate": round(hits / len(scores), 4),
-        "useful_hit_rate": round(float((hit & same).sum() / same.sum()), 4),
+        "useful_hit_rate": round((hits - wrong) / alike, 4),
         "wrong_hits": wrong,
         "hits": hits,
         "wrong_share_of_hits": round(wrong / hits, 4) if hits else None,
         "wrong_share_ci": wilson(wrong, hits),
-        "different_meaning_served_anyway": round(float((hit & ~same).sum() / (~same).sum()), 4),
+        "different_meaning_served_anyway": round(wrong / (len(same) - alike), 4),
     }
 
 
