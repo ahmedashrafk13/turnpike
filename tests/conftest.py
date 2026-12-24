@@ -110,13 +110,11 @@ class StackFactory:
         targets: int = 2,
         embedder: Embedder | None = None,
     ) -> Stack:
-        fakes = []
+        fakes = {"a": FakeProvider(behaviour), "b": FakeProvider(behaviour)}
         providers = {}
-        for name in ("a", "b"):
-            fake = FakeProvider(behaviour)
+        for name, fake in fakes.items():
             runner, port = await fake.start("127.0.0.1", 0)
             self._cleanups.append(runner.cleanup)
-            fakes.append(fake)
             providers[name] = {"base_url": f"http://127.0.0.1:{port}/v1"} | (provider or {})
         spec = {
             "targets": [
@@ -163,7 +161,9 @@ class StackFactory:
         http = aiohttp.ClientSession()
         client = AsyncOpenAI(base_url=f"{base_url}/v1", api_key=key, max_retries=0)
         self._cleanups += [stop, client.close, http.close]
-        return Stack(*fakes, app.state.gateway, base_url, key, team, spans, http, client)
+        return Stack(
+            fakes["a"], fakes["b"], app.state.gateway, base_url, key, team, spans, http, client
+        )
 
     async def cleanup(self) -> None:
         for step in reversed(self._cleanups):

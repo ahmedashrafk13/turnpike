@@ -164,7 +164,9 @@ async def test_interrupted_stream_ends_without_done(stack: Stack) -> None:
     assert events[-1]["error"]["code"] == "stream_interrupted"
 
 
-async def test_a_stream_that_fails_before_output_does_switch(stack: Stack) -> None:
+async def test_a_stream_that_fails_before_output_does_switch(
+    stack: Stack, monkeypatch: pytest.MonkeyPatch
+) -> None:
     async def refuse(*_: object) -> Any:
         from aiohttp import web
 
@@ -173,7 +175,7 @@ async def test_a_stream_that_fails_before_output_does_switch(stack: Stack) -> No
             content_type="text/event-stream",
         )
 
-    stack.a._send_stream = refuse  # type: ignore[method-assign]
+    monkeypatch.setattr(stack.a, "_send_stream", refuse)
     response = await stack.post(chat(stream=True))
     assert response.headers["x-turnpike-target"] == "b/m-b"
     assert (await read_events(response))[-1] == "DONE"

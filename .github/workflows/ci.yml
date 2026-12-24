@@ -1,0 +1,152 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+
+permissions: { contents: read }
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { python-version: "3.13", enable-cache: true }
+      - run: uv sync --frozen --all-extras
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync mypy
+
+  test:
+    name: test (python ${{ matrix.python }}, ${{ matrix.redis || 'fakeredis' }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { python: "3.11", redis: "" }
+          - { python: "3.13", redis: "redis:8" }
+          - { python: "3.14", redis: "valkey/valkey:8" }
+    runs-on: ubuntu-latest
+    services:
+      redis:
+        image: ${{ matrix.redis }}
+        ports: ["6379:6379"]
+    env:
+      TURNPIKE_TEST_REDIS_URL: ${{ matrix.redis && 'redis://127.0.0.1:6379' || '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { python-version: "${{ matrix.python }}", enable-cache: true }
+      - run: uv sync --frozen
+      - run: uv run --no-sync pytest -n 4 --durations 5
+
+  quickstart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: pyproject.toml }
+      - run: pip install ".[demo]"
+      - name: Follow the README with a broken provider
+        run: |
+          turnpike demo > demo.txt &
+          until grep -q Metrics demo.txt; do sleep 0.2; done
+          until curl -fs http://127.0.0.1:8080/readyz; do sleep 0.2; done
+          key=$(grep -o 'tp-[A-Za-z0-9_-]*' demo.txt | head -1)
+          ask() {
+            curl -sN -D headers.txt http://127.0.0.1:8080/v1/chat/completions \
+              -H "authorization: Bearer $key" -H "content-type: application/json" \
+              -d '{"model": "demo", "stream": true, "messages": [{"role": "user", "content": "hi"}]}'
+          }
+          ask | tee /dev/stderr | grep -q '\[DONE\]'
+          grep -i 'x-turnpike-target: primary/fake-a' headers.txt
+          curl -s "$(grep -o 'http://127.0.0.1:[0-9]*/control' demo.txt)" -d '{"mode": "503"}'
+          ask | grep -q '\[DONE\]'
+          grep -i 'x-turnpike-target: backup/fake-b' headers.txt
+
+  chart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: azure/setup-helm@v5
+        with: { version: v4.3.3 }
+      - name: Lint and validate the rendered manifests
+        run: |
+          curl -sSL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz | tar xz kubeconform
+          for values in deploy/kind/values.yaml deploy/aws/values.yaml; do
+            helm lint --strict deploy/helm/turnpike -f "$values"
+            helm template turnpike deploy/helm/turnpike -f "$values" --set serviceMonitor.enabled=true |
+              ./kubeconform -strict -summary -kubernetes-version 1.36.0 -schema-location default \
+                -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json'
+          done
+      - name: The grace period follows the longest stream
+        run: |
+          grace() { helm template t deploy/helm/turnpike -f deploy/kind/values.yaml "$@" | awk '/terminationGracePeriodSeconds/ {print $2}'; }
+          test "$(grace)" = 55
+          test "$(grace --set config.stream_max_s=600)" = 625
+
+  terraform:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: deploy/terraform } }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with: { terraform_version: 1.17.3, terraform_wrapper: false }
+      - uses: terraform-linters/setup-tflint@v6
+        with: { tflint_version: latest }
+      - run: terraform fmt -check -recursive -diff
+      - run: terraform init -backend=false
+      - run: terraform validate
+      - run: terraform test
+      - run: tflint --init && tflint
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+
+  kind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with: { context: ., load: true, tags: "turnpike:ci", cache-from: type=gha, cache-to: "type=gha,mode=max" }
+      - uses: azure/setup-helm@v5
+        with: { version: v4.3.3 }
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: turnpike
+          config: deploy/kind/cluster.yaml
+          node_image: kindest/node:v1.36.4@sha256:099e049362a1526b2db71494e1947aae99bd16290d7c895f2b7ea312e3cbfaed
+      - name: Install Valkey, two fake providers and the chart
+        run: |
+          kind load docker-image turnpike:ci --name turnpike
+          kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.2/components.yaml
+          kubectl -n kube-system patch deployment metrics-server --type json \
+            -p '[{"op": "add", "path": "/spec/template/spec/containers/0/args/-", "value": "--kubelet-insecure-tls"}]'
+          kubectl apply -f deploy/kind/backends.yaml
+          kubectl create secret generic turnpike-env --from-literal=TURNPIKE_REDIS_URL=redis://valkey:6379/0
+          kubectl create configmap stream-load --from-file=deploy/kind/stream_load.py
+          helm install turnpike deploy/helm/turnpike -f deploy/kind/values.yaml --wait --timeout 3m
+          kubectl get pods -o wide
+      - name: Network policies block what they should
+        run: |
+          probe='import socket,sys; socket.create_connection((sys.argv[1], int(sys.argv[2])), 3); print("connected")'
+          kubectl exec deploy/turnpike -- python -c "$probe" valkey 6379
+          if kubectl exec deploy/provider-a -- python -c "$probe" valkey 6379; then echo "a provider can reach Valkey"; exit 1; fi
+          if kubectl exec deploy/turnpike -- python -c "$probe" kubernetes.default 443; then echo "the gateway can reach the API server"; exit 1; fi
+      - name: Rolling restart and pod crash under streaming load
+        run: python3 deploy/kind/check.py kind.json
+      - name: The autoscaler can read CPU use
+        run: kubectl wait hpa/turnpike --for=condition=ScalingActive --timeout=120s
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: kind-result, path: kind.json, if-no-files-found: ignore }
+      - name: Show the cluster on failure
+        if: failure()
+        run: |
+          kubectl get pods,hpa,events -A
+          kubectl describe pods -l app.kubernetes.io/name=turnpike
+          kubectl logs -l app.kubernetes.io/name=turnpike --tail 50

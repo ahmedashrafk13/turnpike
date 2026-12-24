@@ -3,6 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 from numpy.typing import NDArray
+from openai.types.chat import ChatCompletionUserMessageParam
 from redis.asyncio import Redis
 
 from tests.conftest import Stack, StackFactory, chat
@@ -40,11 +41,11 @@ async def test_repeat_is_free_and_identical(cached: Stack) -> None:
 
 
 async def test_a_stream_fills_the_cache_and_a_hit_can_be_streamed(cached: Stack) -> None:
-    messages = [{"role": "user", "content": "hi"}]
+    question: ChatCompletionUserMessageParam = {"role": "user", "content": "hi"}
 
     async def ask() -> str:
-        stream = await cached.openai.chat.completions.create(  # type: ignore[call-overload]
-            model="m", messages=messages, temperature=0, stream=True
+        stream = await cached.openai.chat.completions.create(
+            model="m", messages=[question], temperature=0, stream=True
         )
         return "".join([c.choices[0].delta.content or "" async for c in stream])
 
@@ -52,9 +53,7 @@ async def test_a_stream_fills_the_cache_and_a_hit_can_be_streamed(cached: Stack)
     await cached.state()
     assert await ask() == first != ""
     plain = await cached.openai.chat.completions.create(
-        model="m",
-        messages=messages,  # type: ignore[arg-type]
-        temperature=0,
+        model="m", messages=[question], temperature=0
     )
     assert plain.choices[0].message.content == first
     assert cached.a.stats.calls == 1

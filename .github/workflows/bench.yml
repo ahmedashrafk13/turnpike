@@ -1,0 +1,62 @@
+# Produces the files in results/. Run by hand, then download the artifacts and commit them.
+name: bench
+on:
+  workflow_dispatch:
+    inputs:
+      only: { description: "Run one job, or all", default: all, type: choice, options: [all, gateway, semantic, dashboard] }
+
+permissions: { contents: read }
+
+jobs:
+  gateway:
+    if: contains(fromJSON('["all", "gateway"]'), inputs.only)
+    strategy:
+      fail-fast: false
+      matrix: { bench: [overhead, outage, budget_race] }
+    name: ${{ matrix.bench }}
+    runs-on: ubuntu-latest
+    services:
+      redis: { image: "redis:8", ports: ["6379:6379"] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { python-version: "3.13", enable-cache: true }
+      - run: uv sync --frozen
+      - run: uv run --no-sync python -m bench.${{ matrix.bench }}
+      - uses: actions/upload-artifact@v7
+        with: { name: "results-${{ matrix.bench }}", path: results/ }
+
+  semantic:
+    if: contains(fromJSON('["all", "semantic"]'), inputs.only)
+    strategy: { matrix: { model: [0, 1] } }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { python-version: "3.13", enable-cache: true }
+      - run: uv sync --frozen --extra semantic
+      - run: uv run --no-sync python -m bench.semantic_cache ${{ matrix.model }}
+      - uses: actions/upload-artifact@v7
+        with: { name: "results-semantic-${{ matrix.model }}", path: results/ }
+
+  dashboard:
+    if: contains(fromJSON('["all", "dashboard"]'), inputs.only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with: { python-version: "3.13", enable-cache: true }
+      - run: docker compose up --build --detach --wait valkey gateway prometheus grafana provider-a provider-b
+      - run: uv sync --frozen && uv run --no-sync python deploy/compose/traffic.py 240
+      - name: Take a picture of the dashboard
+        run: |
+          uv run --no-sync --with playwright python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              page = p.chromium.launch(channel="chrome").new_page(viewport={"width": 1600, "height": 1420})
+              page.goto("http://localhost:3000/d/turnpike/turnpike?kiosk&from=now-4m&to=now&refresh=")
+              page.wait_for_timeout(15000)
+              page.screenshot(path="dashboard.png")
+          PY
+      - uses: actions/upload-artifact@v7
+        with: { name: dashboard, path: dashboard.png }

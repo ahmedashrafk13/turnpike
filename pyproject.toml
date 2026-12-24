@@ -65,11 +65,11 @@ ignore = ["S311"]  # jitter does not need a cryptographic generator
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S"]
 "bench/*" = ["S"]
-"deploy/kind/*" = ["S"]
+"deploy/*" = ["S"]
 
 [tool.mypy]
 strict = true
-files = ["turnpike", "bench", "tests", "deploy/kind"]
+files = ["turnpike", "bench", "tests", "deploy/kind", "deploy/compose"]
 python_version = "3.11"
 explicit_package_bases = true
 

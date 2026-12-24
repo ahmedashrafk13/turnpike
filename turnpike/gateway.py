@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import logging
+import os
 import time
 import uuid
 from collections.abc import AsyncGenerator, Callable, Coroutine, Iterator, Mapping
@@ -33,6 +34,8 @@ from turnpike.telemetry import Inference, Telemetry
 from turnpike.upstream import AttemptError, Target, Upstream, UpstreamStream
 
 log = logging.getLogger("turnpike")
+
+_POD = os.environ.get("POD_NAME")
 
 T = TypeVar("T")
 Basis = Literal["reported", "estimated", "bound"]
@@ -175,6 +178,8 @@ class Gateway:
         outcome.status = response.status_code
         trace.get_current_span().set_attribute("turnpike.cache", outcome.cache)
         response.headers["x-request-id"] = uuid.uuid4().hex
+        if _POD:
+            response.headers["x-turnpike-pod"] = _POD
         if isinstance(response, EventStream):
             response.on_close = lambda: self._finish(outcome)
         else:

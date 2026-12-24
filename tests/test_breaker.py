@@ -31,18 +31,22 @@ def call(breaker: Breaker, outcome: Outcome) -> None:
     permit.close(outcome)
 
 
+def state(breaker: Breaker) -> str:
+    return breaker.state
+
+
 def trip(breaker: Breaker) -> None:
     for _ in range(4):
         call(breaker, "failure")
-    assert breaker.state == "open"
+    assert state(breaker) == "open"
 
 
 def test_opens_on_the_failure_rate_and_not_before_enough_calls(breaker: Breaker) -> None:
     for outcome in ("failure", "failure", "success"):
         call(breaker, outcome)
-    assert breaker.state == "closed"
+    assert state(breaker) == "closed"
     call(breaker, "success")
-    assert breaker.state == "open"
+    assert state(breaker) == "open"
     assert breaker.acquire() is None
 
 
@@ -51,7 +55,7 @@ def test_old_failures_leave_the_window(breaker: Breaker, clock: Clock) -> None:
         call(breaker, "failure")
     clock.now += 31
     call(breaker, "failure")
-    assert breaker.state == "closed"
+    assert state(breaker) == "closed"
 
 
 def test_half_open_lets_one_probe_through(breaker: Breaker, clock: Clock) -> None:
@@ -61,10 +65,10 @@ def test_half_open_lets_one_probe_through(breaker: Breaker, clock: Clock) -> Non
     assert probe is not None
     assert breaker.acquire() is None
     probe.close("success")
-    assert breaker.state == "closed"
+    assert state(breaker) == "closed"
     # Failures from before the outage must not count towards opening it again.
     call(breaker, "failure")
-    assert breaker.state == "closed"
+    assert state(breaker) == "closed"
 
 
 def test_a_failed_probe_starts_a_new_cooldown(breaker: Breaker, clock: Clock) -> None:
@@ -93,7 +97,7 @@ def test_late_results_do_not_close_or_extend_an_open_breaker(
     clock.now += 9
     slow.close("failure")
     clock.now += 1
-    assert breaker.state == "half_open"
+    assert state(breaker) == "half_open"
 
 
 def test_a_permit_counts_once(breaker: Breaker) -> None:
@@ -102,4 +106,4 @@ def test_a_permit_counts_once(breaker: Breaker) -> None:
         assert permit is not None
         permit.close("failure")
         permit.close("failure")
-    assert breaker.state == "closed"
+    assert state(breaker) == "closed"

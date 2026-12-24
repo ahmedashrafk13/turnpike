@@ -12,15 +12,11 @@ from collections.abc import Awaitable, Callable
 from dataclasses import asdict
 from pathlib import Path
 
-import uvicorn
 from redis.asyncio import BlockingConnectionPool, Redis
 from redis.asyncio.retry import Retry
 from redis.backoff import ExponentialBackoff
 from redis.exceptions import ConnectionError as RedisConnectionError
 
-from turnpike.app import create_app
-from turnpike.config import load_settings
-from turnpike.fake import Behaviour, FakeProvider
 from turnpike.ledger import Ledger, Team
 
 _DEFAULT_REDIS = "redis://127.0.0.1:6379/0"
@@ -47,6 +43,12 @@ def _redis_url() -> str:
 
 
 def _serve(args: argparse.Namespace) -> None:
+    # Imported here so that the team and key commands start quickly.
+    import uvicorn
+
+    from turnpike.app import create_app
+    from turnpike.config import load_settings
+
     settings = load_settings(args.config)
     url = _redis_url()
     uvicorn.run(
@@ -57,6 +59,9 @@ def _serve(args: argparse.Namespace) -> None:
         ws="none",
         access_log=False,
         log_level="info",
+        # Longer than the 60 s idle timeout of common load balancers. If the gateway closed idle
+        # connections first, a request sent at that moment would be lost.
+        timeout_keep_alive=75,
         # After SIGTERM: keep serving while Kubernetes takes the pod out of the Service, then let
         # open streams finish. The chart's grace period is longer than the two together.
         timeout_lame_duck=args.lame_duck,
@@ -114,6 +119,8 @@ def _key_revoke(args: argparse.Namespace) -> None:
 
 
 def _fake_provider(args: argparse.Namespace) -> None:
+    from turnpike.fake import Behaviour, FakeProvider
+
     behaviour = Behaviour(
         first_chunk_ms=args.first_chunk_ms, chunk_ms=args.chunk_ms, chunks=args.chunks
     )
